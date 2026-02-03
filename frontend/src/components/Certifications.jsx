@@ -84,16 +84,19 @@ const Certifications = () => {
                       
                       <div className="flex items-center justify-between">
                         <span className="text-sm text-slate-500 font-medium">{cert.date}</span>
-                        <Button
-                          asChild
-                          size="sm"
-                          variant="ghost"
-                          className="text-blue-400 hover:text-blue-300 hover:bg-blue-500/10"
+                        <a 
+                          href={cert.credentialUrl} 
+                          target="_blank" 
+                          rel="noopener noreferrer"
                         >
-                          <a href={cert.credentialUrl} target="_blank" rel="noopener noreferrer">
+                          <Button
+                            size="sm"
+                            variant="ghost"
+                            className="text-blue-400 hover:text-blue-300 hover:bg-blue-500/10"
+                          >
                             <ExternalLink className="h-4 w-4" />
-                          </a>
-                        </Button>
+                          </Button>
+                        </a>
                       </div>
                     </motion.div>
                   </div>
