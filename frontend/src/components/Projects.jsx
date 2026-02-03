@@ -119,27 +119,34 @@ const Projects = () => {
 
                     {/* Action buttons */}
                     <div className="flex gap-3">
-                      <Button
-                        asChild
-                        size="sm"
-                        className="flex-1 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 text-white rounded-lg"
+                      <a 
+                        href={project.liveUrl} 
+                        target="_blank" 
+                        rel="noopener noreferrer"
+                        className="flex-1"
                       >
-                        <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
+                        <Button
+                          size="sm"
+                          className="w-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 text-white rounded-lg"
+                        >
                           <ExternalLink className="h-4 w-4 mr-2" />
                           Live Demo
-                        </a>
-                      </Button>
-                      <Button
-                        asChild
-                        size="sm"
-                        variant="outline"
-                        className="border-slate-600 hover:border-blue-500 hover:bg-blue-500/10 text-slate-300 hover:text-white rounded-lg"
+                        </Button>
+                      </a>
+                      <a 
+                        href={project.githubUrl} 
+                        target="_blank" 
+                        rel="noopener noreferrer"
                       >
-                        <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          className="border-slate-600 hover:border-blue-500 hover:bg-blue-500/10 text-slate-300 hover:text-white rounded-lg"
+                        >
                           <Github className="h-4 w-4 mr-2" />
                           Code
-                        </a>
-                      </Button>
+                        </Button>
+                      </a>
                     </div>
                   </div>
                 </div>
