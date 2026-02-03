@@ -16,16 +16,16 @@ const Hero = () => {
     canvas.height = window.innerHeight;
 
     const particles = [];
-    const particleCount = 80;
+    const particleCount = 35; // Reduced for calmer effect
 
     class Particle {
       constructor() {
         this.x = Math.random() * canvas.width;
         this.y = Math.random() * canvas.height;
-        this.size = Math.random() * 2 + 0.5;
-        this.speedX = Math.random() * 1 - 0.5;
-        this.speedY = Math.random() * 1 - 0.5;
-        this.opacity = Math.random() * 0.5 + 0.2;
+        this.size = Math.random() * 3 + 1; // Larger, softer particles
+        this.speedX = Math.random() * 0.3 - 0.15; // Much slower
+        this.speedY = Math.random() * 0.3 - 0.15;
+        this.opacity = Math.random() * 0.3 + 0.1; // More subtle
       }
 
       update() {
@@ -39,7 +39,11 @@ const Hero = () => {
       }
 
       draw() {
-        ctx.fillStyle = `rgba(139, 92, 246, ${this.opacity})`;
+        // Soft gradient particle
+        const gradient = ctx.createRadialGradient(this.x, this.y, 0, this.x, this.y, this.size);
+        gradient.addColorStop(0, `rgba(160, 180, 255, ${this.opacity})`);
+        gradient.addColorStop(1, 'rgba(160, 180, 255, 0)');
+        ctx.fillStyle = gradient;
         ctx.beginPath();
         ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
         ctx.fill();
@@ -53,24 +57,9 @@ const Hero = () => {
     function animate() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       
-      particles.forEach((particle, index) => {
+      particles.forEach((particle) => {
         particle.update();
         particle.draw();
-
-        particles.slice(index + 1).forEach(otherParticle => {
-          const dx = particle.x - otherParticle.x;
-          const dy = particle.y - otherParticle.y;
-          const distance = Math.sqrt(dx * dx + dy * dy);
-
-          if (distance < 120) {
-            ctx.strokeStyle = `rgba(59, 130, 246, ${0.15 * (1 - distance / 120)})`;
-            ctx.lineWidth = 0.5;
-            ctx.beginPath();
-            ctx.moveTo(particle.x, particle.y);
-            ctx.lineTo(otherParticle.x, otherParticle.y);
-            ctx.stroke();
-          }
-        });
       });
 
       requestAnimationFrame(animate);
@@ -92,87 +81,35 @@ const Hero = () => {
   };
 
   const handleDownloadResume = () => {
-    // This will be updated with actual resume link
     window.open(personalInfo.resumeUrl, '_blank');
   };
 
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-br from-[#0a0e27] via-[#1a1b3d] to-[#0a0e27]">
-      {/* Animated Canvas Background */}
+    <section className="relative min-h-screen flex items-center justify-center overflow-hidden" style={{ background: 'linear-gradient(135deg, #0d0d1a 0%, #12121e 50%, #0d0d1a 100%)' }}>
+      {/* Ambient canvas background */}
       <canvas
         ref={canvasRef}
         className="absolute inset-0 z-0"
       />
 
-      {/* Neural Wave SVG Background */}
-      <div className="absolute inset-0 z-0 opacity-20">
-        <svg className="w-full h-full" viewBox="0 0 1200 800" preserveAspectRatio="none">
-          <motion.path
-            d="M0,400 Q300,200 600,400 T1200,400"
-            stroke="url(#gradient1)"
-            strokeWidth="2"
-            fill="none"
-            animate={{
-              d: [
-                "M0,400 Q300,200 600,400 T1200,400",
-                "M0,400 Q300,600 600,400 T1200,400",
-                "M0,400 Q300,200 600,400 T1200,400"
-              ]
-            }}
-            transition={{
-              duration: 8,
-              repeat: Infinity,
-              ease: "easeInOut"
-            }}
-          />
-          <motion.path
-            d="M0,450 Q300,250 600,450 T1200,450"
-            stroke="url(#gradient2)"
-            strokeWidth="2"
-            fill="none"
-            animate={{
-              d: [
-                "M0,450 Q300,250 600,450 T1200,450",
-                "M0,450 Q300,650 600,450 T1200,450",
-                "M0,450 Q300,250 600,450 T1200,450"
-              ]
-            }}
-            transition={{
-              duration: 10,
-              repeat: Infinity,
-              ease: "easeInOut",
-              delay: 0.5
-            }}
-          />
-          <defs>
-            <linearGradient id="gradient1" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#3b82f6" stopOpacity="0.5" />
-              <stop offset="50%" stopColor="#7c3aed" stopOpacity="0.8" />
-              <stop offset="100%" stopColor="#06b6d4" stopOpacity="0.5" />
-            </linearGradient>
-            <linearGradient id="gradient2" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#7c3aed" stopOpacity="0.5" />
-              <stop offset="50%" stopColor="#a78bfa" stopOpacity="0.8" />
-              <stop offset="100%" stopColor="#3b82f6" stopOpacity="0.5" />
-            </linearGradient>
-          </defs>
-        </svg>
-      </div>
+      {/* Soft ambient glow overlays */}
+      <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-blue-500/5 rounded-full blur-3xl" />
+      <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-purple-500/5 rounded-full blur-3xl" />
 
       {/* Content */}
       <div className="relative z-10 max-w-6xl mx-auto px-6 text-center">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
+          transition={{ duration: 1, ease: [0.4, 0, 0.2, 1] }}
         >
           <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
+            initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
+            transition={{ duration: 0.8, delay: 0.2, ease: [0.4, 0, 0.2, 1] }}
             className="mb-6"
           >
-            <span className="inline-block px-4 py-2 rounded-full bg-blue-500/10 border border-blue-500/20 text-cyan-400 text-sm font-medium backdrop-blur-sm">
+            <span className="inline-block px-4 py-2 rounded-full text-sm font-light" style={{ background: 'rgba(255, 255, 255, 0.05)', backdropFilter: 'blur(20px)', border: '1px solid rgba(255, 255, 255, 0.1)', color: 'rgba(160, 180, 255, 0.9)' }}>
               {personalInfo.location}
             </span>
           </motion.div>
@@ -180,19 +117,25 @@ const Hero = () => {
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.3 }}
-            className="text-5xl md:text-7xl lg:text-8xl font-bold mb-6 leading-tight"
+            transition={{ duration: 1, delay: 0.3, ease: [0.4, 0, 0.2, 1] }}
+            className="text-5xl md:text-7xl lg:text-8xl font-light mb-6 leading-tight"
+            style={{ 
+              background: 'linear-gradient(135deg, #e0e7ff 0%, #c4b5fd 50%, #a0b4ff 100%)',
+              WebkitBackgroundClip: 'text',
+              WebkitTextFillColor: 'transparent',
+              backgroundClip: 'text',
+              letterSpacing: '-0.02em'
+            }}
           >
-            <span className="bg-gradient-to-r from-blue-400 via-purple-400 to-cyan-400 text-transparent bg-clip-text">
-              {personalInfo.headline}
-            </span>
+            {personalInfo.headline}
           </motion.h1>
 
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.5 }}
-            className="text-xl md:text-2xl text-slate-300 mb-8 max-w-3xl mx-auto"
+            transition={{ duration: 1, delay: 0.5, ease: [0.4, 0, 0.2, 1] }}
+            className="text-xl md:text-2xl mb-8 max-w-3xl mx-auto font-light"
+            style={{ color: 'rgba(255, 255, 255, 0.6)' }}
           >
             {personalInfo.subtitle}
           </motion.p>
@@ -200,61 +143,85 @@ const Hero = () => {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.7 }}
+            transition={{ duration: 1, delay: 0.7, ease: [0.4, 0, 0.2, 1] }}
             className="flex flex-wrap gap-4 justify-center mb-12"
           >
             <Button
               onClick={scrollToProjects}
               size="lg"
-              className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 text-white px-8 py-6 text-lg rounded-full shadow-lg hover:shadow-blue-500/50 transition-all duration-300 hover:scale-105"
+              className="px-8 py-6 text-base rounded-full font-light transition-all duration-500"
+              style={{
+                background: 'rgba(255, 255, 255, 0.08)',
+                backdropFilter: 'blur(20px)',
+                border: '1px solid rgba(255, 255, 255, 0.15)',
+                color: 'white',
+                boxShadow: '0 8px 32px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.1)'
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.background = 'rgba(255, 255, 255, 0.12)';
+                e.currentTarget.style.transform = 'translateY(-2px)';
+                e.currentTarget.style.boxShadow = '0 12px 48px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.2)';
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.background = 'rgba(255, 255, 255, 0.08)';
+                e.currentTarget.style.transform = 'translateY(0)';
+                e.currentTarget.style.boxShadow = '0 8px 32px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.1)';
+              }}
             >
               View Projects
-              <ExternalLink className="ml-2 h-5 w-5" />
+              <ExternalLink className="ml-2 h-5 w-5" style={{ opacity: 0.7 }} />
             </Button>
             <Button
               onClick={handleDownloadResume}
               size="lg"
               variant="outline"
-              className="border-2 border-purple-500/50 bg-purple-500/10 hover:bg-purple-500/20 text-white px-8 py-6 text-lg rounded-full backdrop-blur-sm transition-all duration-300 hover:scale-105 hover:border-purple-400"
+              className="px-8 py-6 text-base rounded-full font-light transition-all duration-500"
+              style={{
+                background: 'rgba(255, 255, 255, 0.03)',
+                backdropFilter: 'blur(20px)',
+                border: '1px solid rgba(255, 255, 255, 0.1)',
+                color: 'rgba(255, 255, 255, 0.8)'
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.background = 'rgba(255, 255, 255, 0.06)';
+                e.currentTarget.style.transform = 'translateY(-2px)';
+                e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.2)';
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.background = 'rgba(255, 255, 255, 0.03)';
+                e.currentTarget.style.transform = 'translateY(0)';
+                e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.1)';
+              }}
             >
               Download Resume
-              <Download className="ml-2 h-5 w-5" />
+              <Download className="ml-2 h-5 w-5" style={{ opacity: 0.7 }} />
             </Button>
           </motion.div>
 
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.9 }}
+            transition={{ duration: 1, delay: 0.9, ease: [0.4, 0, 0.2, 1] }}
             className="flex gap-6 justify-center"
           >
-            <motion.a
-              href={personalInfo.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              whileHover={{ scale: 1.1, y: -2 }}
-              className="p-3 rounded-full bg-slate-800/50 backdrop-blur-sm border border-slate-700/50 hover:border-blue-500/50 hover:bg-blue-500/10 transition-all duration-300"
-            >
-              <Github className="h-6 w-6 text-slate-300" />
-            </motion.a>
-            <motion.a
-              href={personalInfo.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              whileHover={{ scale: 1.1, y: -2 }}
-              className="p-3 rounded-full bg-slate-800/50 backdrop-blur-sm border border-slate-700/50 hover:border-blue-500/50 hover:bg-blue-500/10 transition-all duration-300"
-            >
-              <Linkedin className="h-6 w-6 text-slate-300" />
-            </motion.a>
-            <motion.a
-              href={personalInfo.twitter}
-              target="_blank"
-              rel="noopener noreferrer"
-              whileHover={{ scale: 1.1, y: -2 }}
-              className="p-3 rounded-full bg-slate-800/50 backdrop-blur-sm border border-slate-700/50 hover:border-blue-500/50 hover:bg-blue-500/10 transition-all duration-300"
-            >
-              <Twitter className="h-6 w-6 text-slate-300" />
-            </motion.a>
+            {[{ href: personalInfo.github, Icon: Github }, { href: personalInfo.linkedin, Icon: Linkedin }, { href: personalInfo.twitter, Icon: Twitter }].map(({ href, Icon }, i) => (
+              <motion.a
+                key={i}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                whileHover={{ y: -4 }}
+                transition={{ duration: 0.4, ease: [0.4, 0, 0.2, 1] }}
+                className="p-3 rounded-full transition-all duration-500"
+                style={{
+                  background: 'rgba(255, 255, 255, 0.05)',
+                  backdropFilter: 'blur(20px)',
+                  border: '1px solid rgba(255, 255, 255, 0.1)'
+                }}
+              >
+                <Icon className="h-5 w-5" style={{ color: 'rgba(255, 255, 255, 0.6)' }} />
+              </motion.a>
+            ))}
           </motion.div>
         </motion.div>
       </div>
@@ -267,14 +234,19 @@ const Hero = () => {
         className="absolute bottom-8 left-1/2 transform -translate-x-1/2"
       >
         <motion.div
-          animate={{ y: [0, 10, 0] }}
-          transition={{ duration: 1.5, repeat: Infinity }}
-          className="w-6 h-10 border-2 border-purple-400/50 rounded-full flex justify-center pt-2"
+          animate={{ y: [0, 8, 0] }}
+          transition={{ duration: 2, repeat: Infinity, ease: [0.4, 0, 0.2, 1] }}
+          className="w-6 h-10 rounded-full flex justify-center pt-2"
+          style={{
+            border: '1px solid rgba(255, 255, 255, 0.15)',
+            background: 'rgba(255, 255, 255, 0.02)'
+          }}
         >
           <motion.div
-            animate={{ opacity: [0, 1, 0] }}
-            transition={{ duration: 1.5, repeat: Infinity }}
-            className="w-1.5 h-1.5 bg-purple-400 rounded-full"
+            animate={{ opacity: [0, 0.6, 0] }}
+            transition={{ duration: 2, repeat: Infinity }}
+            className="w-1 h-1.5 rounded-full"
+            style={{ background: 'rgba(160, 180, 255, 0.8)' }}
           />
         </motion.div>
       </motion.div>
