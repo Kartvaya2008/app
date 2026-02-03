@@ -58,18 +58,16 @@ const Projects = () => {
           </motion.div>
 
           <div className="grid md:grid-cols-2 gap-8">
-            {projects.map((project, index) => (
+            {projects.map((project) => (
               <motion.div
                 key={project.id}
                 variants={itemVariants}
                 whileHover={{ y: -8 }}
                 className="group relative"
               >
-                {/* Card glow effect */}
                 <div className="absolute inset-0 bg-gradient-to-r from-blue-600 to-purple-600 rounded-2xl blur-xl opacity-0 group-hover:opacity-20 transition-opacity duration-500" />
                 
                 <div className="relative backdrop-blur-lg bg-slate-800/40 border border-slate-700/50 rounded-2xl overflow-hidden group-hover:border-blue-500/50 transition-all duration-300">
-                  {/* Project image */}
                   <div className="relative h-48 overflow-hidden">
                     <img
                       src={project.image}
@@ -78,14 +76,12 @@ const Projects = () => {
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/50 to-transparent" />
                     
-                    {/* Category badge */}
                     <div className="absolute top-4 right-4">
                       <span className="px-3 py-1 rounded-full bg-purple-500/80 backdrop-blur-sm border border-purple-400/50 text-white text-xs font-medium">
                         {project.category}
                       </span>
                     </div>
 
-                    {/* Featured badge */}
                     {project.featured && (
                       <div className="absolute top-4 left-4">
                         <span className="px-3 py-1 rounded-full bg-cyan-500/80 backdrop-blur-sm border border-cyan-400/50 text-white text-xs font-medium">
@@ -95,7 +91,6 @@ const Projects = () => {
                     )}
                   </div>
 
-                  {/* Content */}
                   <div className="p-6">
                     <h3 className="text-xl font-bold text-white mb-3 group-hover:text-blue-400 transition-colors duration-300">
                       {project.title}
@@ -105,7 +100,6 @@ const Projects = () => {
                       {project.description}
                     </p>
 
-                    {/* Technologies */}
                     <div className="flex flex-wrap gap-2 mb-4">
                       {project.technologies.map((tech, i) => (
                         <span
@@ -117,7 +111,6 @@ const Projects = () => {
                       ))}
                     </div>
 
-                    {/* Action buttons */}
                     <div className="flex gap-3">
                       <a 
                         href={project.liveUrl} 
